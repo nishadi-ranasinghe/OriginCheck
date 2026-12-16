@@ -1,6 +1,7 @@
 # OriginCheck – Imported Product Record Verification System
 
 A responsive student-project prototype for registering imported product records and allowing consumers to look them up using a serial number or QR code.
+Live Demo - https://nishadi-ranasinghe.github.io/OriginCheck/
 
 ## Features
 - Responsive dashboard and navigation
