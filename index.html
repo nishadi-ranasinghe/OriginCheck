@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <title>OriginCheck | Product Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="OriginCheck home">
+        <span class="brand-mark">O</span>
+        <span><strong>OriginCheck</strong><small>TRUST, TRACE, VERIFY</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-menu">
+        <button class="nav-link active" data-view="overview"><span>▦</span> Overview</button>
+        <button class="nav-link" data-view="verify"><span>⌕</span> Verify a product</button>
+        <button class="nav-link" data-view="catalog"><span>▤</span> Product registry</button>
+        <button class="nav-link" data-view="register"><span>＋</span> Register product</button>
+        <button class="nav-link" data-view="activity"><span>◷</span> Verification activity</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="trust-card"><span class="trust-icon">✓</span><div><b>Trust starts with evidence</b><p>Check records before you make a purchase.</p></div></div>
+        <button class="nav-link" data-view="about"><span>ⓘ</span> About this demo</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="pageName">Overview</b></div>
+        <div class="top-actions">
+          <span class="environment"><i></i> DEMO ENVIRONMENT</span>
+          <div class="avatar">OC</div>
+        </div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="welcome-row">
+          <div><p class="eyebrow">PRODUCT INTELLIGENCE PLATFORM</p><h1>Know what you're buying.</h1><p class="subheading">A simple way to check registered import records and product identity.</p></div>
+          <button class="primary-btn" data-go="verify">⌕ &nbsp; Verify a product</button>
+        </div>
+        <div class="notice"><span>ⓘ</span><div><b>Demo verification only</b><p>Results are checked against this application's sample registry. They are not official manufacturer or customs authentication.</p></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Registered products</span><span class="stat-icon blue">▤</span></div><strong id="statProducts">0</strong><small>Products in local registry</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Verified records</span><span class="stat-icon green">✓</span></div><strong id="statVerified">0</strong><small>Matching registered records</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Flagged records</span><span class="stat-icon red">!</span></div><strong id="statFlagged">0</strong><small>Marked for further review</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Verification checks</span><span class="stat-icon violet">⌕</span></div><strong id="statChecks">0</strong><small>Checks performed in this browser</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel quick-panel"><div class="panel-heading"><div><p class="eyebrow">GET STARTED</p><h2>Verify an imported product</h2></div><span class="panel-symbol">⌕</span></div><p class="muted">Enter a product serial number or scan its OriginCheck QR code to look up its registered information.</p><button class="primary-btn" data-go="verify">Start verification <span>→</span></button><div class="quick-foot"><span class="dot green-dot"></span> No account needed for demo checks</div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">RECENTLY ADDED</p><h2>Registry preview</h2></div><button class="text-btn" data-go="catalog">View all →</button></div><div id="recentProducts" class="recent-list"></div></article>
+        </div>
+        <article class="panel process-panel"><div class="panel-heading"><div><p class="eyebrow">HOW IT WORKS</p><h2>Three steps to check a record</h2></div></div><div class="steps"><div class="step"><span>01</span><b>Scan or enter</b><p>Use a QR code or serial number printed on the product.</p></div><div class="step"><span>02</span><b>Match records</b><p>OriginCheck searches its registered product records.</p></div><div class="step"><span>03</span><b>Review evidence</b><p>Check importer details, origin and record status.</p></div></div></article>
+      </section>
+
+      <section class="view" id="view-verify">
+        <div class="page-heading"><p class="eyebrow">CONSUMER TOOLS</p><h1>Verify a product</h1><p class="subheading">Check whether a product has a matching record in the OriginCheck demo registry.</p></div>
+        <div class="verify-layout">
+          <article class="panel verify-panel"><div class="panel-heading"><div><p class="eyebrow">PRODUCT LOOKUP</p><h2>Enter serial number</h2></div><span class="panel-symbol">⌕</span></div>
+            <form id="verifyForm"><label for="serialInput">Serial number / Product ID</label><div class="input-with-icon"><span>⌕</span><input id="serialInput" placeholder="e.g. OC-IPH16-001" autocomplete="off" required></div><button class="primary-btn full-btn" type="submit">Check product record <span>→</span></button></form>
+            <div class="or-divider"><span>OR</span></div>
+            <div class="scan-box"><div class="scan-icon">▣</div><div><b>Scan a QR code</b><p class="muted">Use your device camera to scan an OriginCheck label.</p></div></div>
+            <div id="reader" class="qr-reader"></div><button class="secondary-btn full-btn" id="scanBtn">Open camera scanner</button><p class="tiny muted">Camera scanning requires HTTPS or localhost and browser permission. You can also enter the serial number manually.</p>
+          </article>
+          <div class="result-column">
+            <div class="panel result-placeholder" id="resultPlaceholder"><div class="empty-illustration">⌕</div><h3>Your result will appear here</h3><p class="muted">Enter a serial number or scan a QR code to view the registry result.</p></div>
+            <div class="panel result-card hidden" id="resultCard"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-catalog">
+        <div class="page-heading split-heading"><div><p class="eyebrow">DATABASE</p><h1>Product registry</h1><p class="subheading">Browse product records stored in this browser.</p></div><button class="primary-btn" data-go="register">＋ Register product</button></div>
+        <div class="panel">
+          <div class="toolbar"><div class="search-field"><span>⌕</span><input id="catalogSearch" placeholder="Search name, brand or serial number..."></div><select id="statusFilter"><option value="all">All statuses</option><option value="verified">Verified</option><option value="flagged">Flagged</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>SERIAL NUMBER</th><th>COUNTRY</th><th>IMPORTER</th><th>STATUS</th><th></th></tr></thead><tbody id="catalogBody"></tbody></table></div>
+          <div id="catalogEmpty" class="empty-state hidden">No products match your search.</div>
+        </div>
+      </section>
+
+      <section class="view" id="view-register">
+        <div class="page-heading"><p class="eyebrow">REGISTRY MANAGEMENT</p><h1>Register a product</h1><p class="subheading">Add a product record and generate a unique OriginCheck QR label.</p></div>
+        <div class="register-layout">
+          <form class="panel form-panel" id="registerForm">
+            <div class="form-section-title"><span>01</span><div><b>Product information</b><small>Basic product identity details</small></div></div>
+            <div class="form-grid">
+              <div class="field"><label>Product name *</label><input name="name" placeholder="e.g. Wireless Headphones" required></div>
+              <div class="field"><label>Brand *</label><input name="brand" placeholder="e.g. SoundPeak" required></div>
+              <div class="field"><label>Category *</label><select name="category" required><option value="">Select category</option><option>Electronics</option><option>Home appliances</option><option>Clothing</option><option>Beauty & personal care</option><option>Automotive</option><option>Other</option></select></div>
+              <div class="field"><label>Serial number / Product ID *</label><input name="serial" placeholder="e.g. OC-SP-2026-001" required></div>
+              <div class="field"><label>Country of origin *</label><input name="origin" placeholder="e.g. Japan" required></div>
+              <div class="field"><label>Import date</label><input name="importDate" type="date"></div>
+              <div class="field"><label>Importer / Company *</label><input name="importer" placeholder="Registered importer name" required></div>
+              <div class="field"><label>Batch number</label><input name="batch" placeholder="e.g. BATCH-2026-04"></div>
+            </div>
+            <div class="form-section-title separated"><span>02</span><div><b>Supporting evidence</b><small>Optional document reference for this demo</small></div></div>
+            <div class="field"><label>Certificate / invoice reference</label><input name="certificate" placeholder="e.g. INV-2026-0048"></div>
+            <div class="field"><label>Internal note</label><textarea name="notes" rows="3" placeholder="Add a note for the registry administrator..."></textarea></div>
+            <div class="notice small-notice"><span>ⓘ</span><p>Adding a record does not independently prove authenticity. Only register information that has been checked against trusted source documents.</p></div>
+            <button class="primary-btn full-btn" type="submit">Save product & generate QR <span>→</span></button>
+          </form>
+          <aside class="panel qr-preview-panel"><p class="eyebrow">QR LABEL PREVIEW</p><h2>Your QR code</h2><div id="qrPlaceholder" class="qr-placeholder"><span>▦</span><p>Complete the form to generate a QR code.</p></div><div id="qrOutput" class="qr-output hidden"><div id="qrcode"></div><b id="qrProductName">Product</b><small id="qrSerial"></small><button class="secondary-btn full-btn" id="downloadQr">Download QR image</button></div><p class="tiny muted">The QR code contains the product record ID. It is not a manufacturer-issued authenticity seal.</p></aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-activity">
+        <div class="page-heading"><p class="eyebrow">AUDIT TRAIL</p><h1>Verification activity</h1><p class="subheading">A local history of product lookups performed in this browser.</p></div>
+        <div class="panel"><div class="panel-heading"><div><p class="eyebrow">RECENT CHECKS</p><h2>Verification log</h2></div><button class="text-btn" id="clearActivity">Clear history</button></div><div id="activityList" class="activity-list"></div><div id="activityEmpty" class="empty-state hidden">No verification checks have been performed yet.</div></div>
+      </section>
+
+      <section class="view" id="view-about">
+        <div class="page-heading"><p class="eyebrow">PROJECT INFORMATION</p><h1>About OriginCheck</h1><p class="subheading">A student project concept for improving transparency in imported-product records.</p></div>
+        <div class="panel about-panel"><div class="about-icon">O</div><h2>Trust, trace, verify.</h2><p>OriginCheck is a prototype that demonstrates how product registry records, QR labels and consumer lookups can be combined in one web application.</p><div class="notice"><span>⚠</span><div><b>Important limitation</b><p>This prototype cannot independently determine whether a physical product is genuine. A real deployment would require authorized integrations with manufacturers, official importers, customs or certification authorities, secure authentication, server-side storage and audit controls. A QR code alone can be copied.</p></div></div><h3>Suggested future enhancements</h3><ul class="feature-list"><li>Manufacturer API integration and signed product credentials</li><li>Role-based importer and administrator accounts</li><li>Server-side database with tamper-resistant audit logs</li><li>Duplicate QR scan alerts and suspicious activity review</li><li>Official certificate validation and document review workflow</li></ul></div>
+      </section>
+
+      <footer class="footer"><span>© 2026 OriginCheck Student Project</span><span>Built for product record transparency</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
